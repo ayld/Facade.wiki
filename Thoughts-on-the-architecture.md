@@ -3,3 +3,4 @@ These are just random 'notes' I want to keep so I don't forget.
 * ClassName and ClassFile domain objects should be used everywhere throughout the project. There are places where qualified class names are passed as strings and class files are passed as Files.
 * Types should be reviewed and the @ThreadSafe and @NotThreadSafe annotations should be applied where appropriate.
 * The UIs should probably be in separate projects and the 'core' should only contain the services.
+* There should probably be a SourceFile domain object.
