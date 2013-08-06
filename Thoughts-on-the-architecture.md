@@ -4,3 +4,4 @@ These are just random 'notes' I want to keep so I don't forget.
 * Types should be reviewed and the @ThreadSafe and @NotThreadSafe annotations should be applied where appropriate.
 * The UIs should probably be in separate projects and the 'core' should only contain the services.
 * There should probably be a SourceFile domain object.
+* I should create separate projects for the UIs and deploy the core 'services' as a standalone lib.
