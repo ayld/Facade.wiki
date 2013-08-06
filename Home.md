@@ -10,4 +10,4 @@ The thing is apache-commons and Guava each have about 500 utilities (if not more
 
 So you probably guessed it by now. We're trying to make a .jar that packages only the classes you need out of your huge list of dependencies.
 
-I agree that doesn't help a lot since it rarely matters how large a deployment is, but it can really help Android developers for instance (jaxb.jar is 37MB ...) and it will be fun to write so ... there it is.
+I agree it rarely matters how large a deployment is, but it can really help Android developers for instance (jaxb.jar is 37MB ...) and it will be fun to write so ... there it is.
