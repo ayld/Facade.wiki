@@ -57,6 +57,8 @@ ListenerRegistrar.listeners(new Object() {
 This will be called every time any component begins operation. The same is valid for end events.
 This goes so far the you can actually listen for `java.lang.Object`, this is not recommended however since you would probably receive much redundant information (much like setting a logger to TRACE).
 
+More info on how this is done can be found [at the Guava EventBus page](http://code.google.com/p/guava-libraries/wiki/EventBusExplained).
+
 Here is the complete hierarchy currently:
 
 * `Object`
