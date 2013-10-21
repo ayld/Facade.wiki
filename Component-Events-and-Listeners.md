@@ -38,3 +38,33 @@ ListenerRegistrar.listeners(new Object() {
 }).register();
 ```
 
+#### Event Hierarchy
+
+Events inherit each other making it possible to listen for more than one with a single subscription.
+
+For example you can listen to all starting events by subscribing to `OperationStartEvent` like this
+
+```java
+ListenerRegistrar.listeners(new Object() {
+
+    @Subscribe
+    public void listenForAllStartEvents(OperationStartEvent e) {
+        System.out.println(e.sender() + " has started doing: " + e.getMessage());
+    }
+}).register();
+```
+
+This will be called every time any component begins operation. The same is valid for end events.
+This goes so far the you can actually listen for `java.lang.Object`, this is not recommended however since you would probably receive much redundant information (much like setting a logger to TRACE).
+
+Here is the complete hierarchy currently:
+
+* `Object`
+    * `ComponentEvent`
+        * `OperationStartEvent`
+            * `ClassDependencyResolutionStartEvent`
+            * `JarExtractionStartEvent`
+            * `SourceDependencyResolutionStartEvent`
+        * `OperationEndEvent`
+            * `ClassDependencyResolutionEndEvent`
+            * `SourceDependencyResolutionEndEvent`
