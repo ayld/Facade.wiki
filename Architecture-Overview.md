@@ -13,7 +13,7 @@ There is also a `ClassDependencyResolver` which parses binary compiled .class fi
 
 The both return the `ClassName` model object, representing source/class dependencies, but more on that later (in the domain section). They also both implement the `DependencyResolver` interface.
 
-They both also make sure they're actually working with valid .java or .class files, so passing anything else to them, makes them angry and the throw exceptions.
+They both also make sure they're actually working with valid .java or .class files, so passing anything else to them, makes them angry and they throw exceptions.
 
 You can have a [look at their JavaDocs](https://github.com/ayld/Facade/tree/master/src/main/java/net/ayld/facade/dependency/resolver/impl) for more info.
 
