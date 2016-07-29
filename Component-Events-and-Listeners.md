@@ -24,18 +24,11 @@ Listeners are used to subscribe to an event. They can be defined absolutely anyw
 The `ListenerRegistrar` can be used to register a listener.
 
 ```java
-ListenerRegistrar.listeners(new Object() {
-
-    @Subscribe
-    public void listenOnStart(ClassDependencyResolutionStartEvent e) {
-        System.out.println("Class dependency resolution was started by " + e.sender());
+ListenerRegistrar.register(new EventListener<ComponentEvent>() {
+    public void on(ComponentEvent event) {
+        // will be called on any event
     }
-
-    @Subscribe
-    public void listenOnEnd(ClassDependencyResolutionEndEvent e) {
-        System.out.println("Class dependency resolution done.");
-    }
-}).register();
+});
 ```
 
 #### Event Hierarchy
@@ -45,13 +38,11 @@ Events inherit each other making it possible to listen for more than one with a 
 For example you can listen to all starting events by subscribing to `OperationStartEvent` like this
 
 ```java
-ListenerRegistrar.listeners(new Object() {
-
-    @Subscribe
-    public void listenForAllStartEvents(OperationStartEvent e) {
+ListenerRegistrar.register(new EventListener<ComponentEvent>() {
+    public void on(OperationStartEvent e) {
         System.out.println(e.sender() + " has started doing: " + e.getMessage());
     }
-}).register();
+});
 ```
 
 This will be called every time any component begins operation. The same is valid for end events.
